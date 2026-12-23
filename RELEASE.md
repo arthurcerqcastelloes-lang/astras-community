@@ -4,6 +4,6 @@ O instalador é para Windows x64. O instalador é gerado a partir do código da 
 
 ## Code signing policy
 
-Esta versão inicial está sem assinatura Authenticode. O Windows pode bloquear a execução. A política de assinatura identifica os responsáveis pela revisão e publicação. [Code signing policy](https://github.com/arthurcerqcastelloes-lang/astras-community#code-signing-policy) · [Privacidade](https://github.com/arthurcerqcastelloes-lang/astras-community/blob/v1.5.0/PRIVACY.md)
+Esta versão inicial está sem assinatura Authenticode. O Windows pode bloquear a execução. A política de assinatura identifica os responsáveis pela revisão e publicação. [Code signing policy](https://github.com/arthurcerqcastelloes-lang/astras-community#code-signing-policy) · [Privacidade](https://github.com/arthurcerqcastelloes-lang/astras-community/blob/v1.5.1/PRIVACY.md)
 
-Código do projeto sob GPL-3.0-or-later. [Instruções de compilação](https://github.com/arthurcerqcastelloes-lang/astras-community/tree/v1.5.0#desenvolvimento) · [Fontes do FFmpeg](https://ffmpeg.org/releases/ffmpeg-9.0.2.tar.xz)
+Código do projeto sob GPL-3.0-or-later. [Instruções de compilação](https://github.com/arthurcerqcastelloes-lang/astras-community/tree/v1.5.1#desenvolvimento) · [Fontes do FFmpeg](https://ffmpeg.org/releases/ffmpeg-9.0.2.tar.xz)

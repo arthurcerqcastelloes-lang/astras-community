@@ -6,7 +6,7 @@ const { tmpdir } = require('node:os');
 const { createFilespace } = require('../desktop/filespace.cjs');
 
 async function fixture(t, options = {}) {
-  const root = await fs.mkdtemp(path.join(tmpdir(), 'astras-file-test-'));
+  const root = await fs.mkdtemp(path.join(await fs.realpath(tmpdir()), 'astras-file-test-'));
   t.after(() => fs.rm(root, { recursive: true, force: true }));
   const dataDir = path.join(root, 'data');
   const from = path.join(root, 'from');

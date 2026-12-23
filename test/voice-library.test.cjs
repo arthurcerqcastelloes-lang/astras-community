@@ -6,7 +6,7 @@ const path = require('node:path');
 const { createVoiceLibrary, voiceAgreement, spokenGreeting } = require('../desktop/voice-library.cjs');
 
 async function fixture(t) {
-  const base = await fs.mkdtemp(path.join(os.tmpdir(), 'astras-voices-'));
+  const base = await fs.mkdtemp(path.join(await fs.realpath(os.tmpdir()), 'astras-voices-'));
   t.after(() => fs.rm(base, { force: true, recursive: true }));
   const dataDir = path.join(base, 'database');
   return { base, dataDir, library: createVoiceLibrary({ dataDir }) };

@@ -4,7 +4,9 @@ const os = require('node:os');
 const { spawn } = require('node:child_process');
 
 const ffmpeg =
-  process.platform === 'win32' ? path.join(process.resourcesPath, 'ffmpeg', 'ffmpeg.exe') : 'ffmpeg';
+  process.platform !== 'win32' ? 'ffmpeg' :
+    __dirname.includes('app.asar') ? path.join(process.resourcesPath, 'ffmpeg', 'ffmpeg.exe') :
+      path.join(__dirname, '..', 'node_modules', '@seankit', 'ffmpeg-win32-x64', 'bin', 'ffmpeg.exe');
 const number = (value, min, max, fallback) =>
   Number.isFinite(Number(value)) ? Math.min(max, Math.max(min, Number(value))) : fallback;
 

@@ -9,7 +9,7 @@ const yazl = require('yazl');
 const { createInventory, parseWindowsZone } = require('../desktop/inventory.cjs');
 
 async function fixture(context, options = {}) {
-  const base = await fs.mkdtemp(path.join(os.tmpdir(), 'astras-inventory-'));
+  const base = await fs.mkdtemp(path.join(await fs.realpath(os.tmpdir()), 'astras-inventory-'));
   const root = path.join(base, 'pasta');
   await fs.mkdir(root);
   context.after(() => fs.rm(base, { recursive: true, force: true }));
