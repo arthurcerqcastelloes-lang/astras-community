@@ -1,0 +1,211 @@
+html,
+body,
+#mascote,
+#mascot-stage {
+  margin: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: transparent;
+}
+
+#mascote {
+  position: relative;
+  color: #edf7ff;
+  font: 500 12px/1.45 system-ui, 'Segoe UI', sans-serif;
+  user-select: none;
+  touch-action: none;
+}
+
+#mascot-stage {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+#mascote[data-solid='true'] {
+  background: #111d30;
+}
+
+#mascot-poster {
+  position: absolute;
+  inset: 7% 8% 9%;
+  width: 84%;
+  height: 84%;
+  object-fit: contain;
+  pointer-events: none;
+}
+
+#mascote[data-renderer='3d'] #mascot-poster,
+#mascote[data-renderer='poster'] #mascot-stage {
+  visibility: hidden;
+}
+
+#mascot-compatibility {
+  position: absolute;
+  margin: 0;
+  bottom: 9px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #111d30f2;
+  color: #d4e8f9;
+  border: 1px solid #78a9de66;
+  border-radius: 8px;
+  padding: 2px 7px;
+  font-size: 10px;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+#mascote button {
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+#mascote button:focus-visible {
+  outline: 2px solid #8acbff;
+  outline-offset: 2px;
+}
+
+#mascot-touch {
+  position: absolute;
+  inset: 11% 18% 16%;
+  border: 0;
+  border-radius: 35%;
+  background: transparent;
+  touch-action: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+#mascote #mascot-touch {
+  cursor: grab;
+}
+
+#mascote #mascot-touch:active {
+  cursor: grabbing;
+}
+
+#mascot-menu-button,
+#mascot-actions,
+#mascot-message {
+  position: absolute;
+  border: 1px solid #78a9de66;
+  background: #111d30f2;
+  box-shadow: 0 4px 17px #03070b70;
+}
+
+#mascot-menu-button {
+  top: 9px;
+  right: 9px;
+  border-radius: 999px;
+  min-height: 30px;
+  padding: 3px 11px;
+  opacity: .72;
+}
+
+#mascote:is(:hover, :focus-within) #mascot-menu-button {
+  opacity: 1;
+}
+
+#mascot-message {
+  inset: 9px 77px auto 9px;
+  z-index: 2;
+  margin: 0;
+  padding: 5px 9px;
+  max-height: 100px;
+  overflow: hidden;
+  border-radius: 10px;
+  overflow-wrap: anywhere;
+  pointer-events: none;
+}
+
+#mascot-actions {
+  z-index: 3;
+  inset: auto 9px 9px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 5px;
+  padding: 7px;
+  border-radius: 12px;
+}
+
+#mascot-actions[hidden] {
+  display: none;
+}
+
+#mascot-actions button {
+  border: 1px solid #7ab8e42e;
+  border-radius: 7px;
+  min-height: 30px;
+  padding: 3px 5px;
+  background: #263d577d;
+}
+
+#mascot-actions button:not(:disabled):hover,
+#mascot-menu-button:hover {
+  border-color: #8ccbffaa;
+  background: #294963;
+}
+
+#mascot-actions button:disabled {
+  opacity: .45;
+  cursor: default;
+}
+
+#mascot-coach:not([hidden]) {
+  position: absolute;
+  z-index: 4;
+  bottom: 8px;
+  left: 9px;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 29px;
+  border: 1px solid #97dcca85;
+  border-radius: 9px;
+  background: #132739f7;
+  box-shadow: 0 3px 13px #03070b70;
+  padding: 2px 5px 2px 8px;
+}
+
+.mascot-coach-dot {
+  width: 7px;
+  height: 7px;
+  flex: 0 0 7px;
+  border-radius: 50%;
+  background: #9de8cd;
+}
+
+#mascote[data-coach='paused'] .mascot-coach-dot {
+  background: #fdc482;
+}
+
+#mascot-coach-stop {
+  min-height: 23px;
+  border: 1px solid #97dcca61;
+  border-radius: 6px;
+  background: #2c4557;
+  padding: 1px 6px;
+}
+
+#mascot-coach-stop:not(:disabled):hover {
+  background: #3c5e70;
+}
+
+#mascot-coach-stop:disabled {
+  opacity: .52;
+  cursor: default;
+}
+
+#mascote[data-coach]:not([data-coach='idle']) :is(#mascot-actions, #mascot-compatibility) {
+  bottom: 46px;
+}
+
+#mascote[data-click-through='true'] #mascot-coach:not([hidden]) {
+  padding-inline-end: 9px;
+}
+
+#mascote[data-click-through='true'] :is(#mascot-menu-button, #mascot-actions) {
+  display: none;
+}

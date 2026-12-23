@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' data: blob:; object-src 'none'; base-uri 'none'">
+  <title>Mascote A.S.T.R.A.S.</title>
+  <link rel="stylesheet" href="./overlay.css">
+</head>
+<body>
+  <main id="mascote" data-renderer="poster" aria-label="Mascote A.S.T.R.A.S.">
+    <img id="mascot-poster" src="./assets/mascot-poster.png" alt="Mascote oficial A.S.T.R.A.S." draggable="false" fetchpriority="high">
+    <div id="mascot-stage" aria-hidden="true"></div>
+    <p id="mascot-compatibility" role="status" hidden>Imagem do mascote em modo compatível</p>
+    <button type="button" id="mascot-touch" aria-label="Cumprimentar A.S.T.R.A.S." title="Clique para cumprimentar ou arraste para mover"></button>
+    <p id="mascot-message" role="status" aria-live="polite" hidden></p>
+    <aside id="mascot-coach" aria-label="Coach da tela" hidden>
+      <span class="mascot-coach-dot" aria-hidden="true"></span>
+      <span id="mascot-coach-status" role="status" aria-live="polite"></span>
+      <button type="button" id="mascot-coach-stop" aria-label="Parar observação do Coach">Parar</button>
+    </aside>
+    <button type="button" id="mascot-menu-button" aria-controls="mascot-actions" aria-expanded="false">Opções</button>
+    <div id="mascot-actions" role="group" aria-label="Ações do mascote" hidden>
+      <button type="button" data-action="greet">Cumprimentar</button>
+      <button type="button" data-action="listen">Conversar</button>
+      <button type="button" data-action="walk">Andar</button>
+      <button type="button" data-action="pause">Pausar passeio</button>
+      <button type="button" data-action="open">Abrir painel</button>
+      <button type="button" data-action="stopSpeech">Parar voz</button>
+    </div>
+  </main>
+  <script type="module" src="./overlay.js"></script>
+</body>
+</html>

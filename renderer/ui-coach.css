@@ -1,0 +1,68 @@
+.coach-layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, .86fr); align-items: start; gap: 14px; }
+.coach-column { display: grid; gap: 14px; min-width: 0; }
+.coach-card { padding: 16px; min-width: 0; }
+.coach-card-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; margin-bottom: 12px; }
+.coach-card-head > div { min-width: 0; }
+.coach-card-head h2 { color: var(--text); font-size: 1.04rem; font-weight: 680; }
+.coach-card-head p { color: var(--muted); font-size: .81rem; line-height: 1.48; margin-top: 4px; }
+.coach-card-head .button { flex: none; }
+.coach-alert {
+  margin-bottom: 12px; padding: 10px 12px; font-size: .84rem; line-height: 1.45; color: var(--text);
+  border: 1px solid var(--border); border-radius: 9px; background: color-mix(in srgb, var(--accent) 9%, var(--surface));
+}
+.coach-alert[data-danger=true] {
+  border-color: color-mix(in srgb, var(--danger) 52%, transparent); background: color-mix(in srgb, var(--danger) 10%, var(--surface));
+}
+.coach-session {
+  display: grid; gap: 10px; padding: 10px; border: 1px solid var(--border); border-radius: 9px;
+  background: color-mix(in srgb, var(--bg) 35%, transparent);
+}
+.coach-session-state { display: flex; align-items: center; gap: 9px; }
+.coach-session-state strong { color: var(--text); font-size: .87rem; }
+.coach-session-state p, .coach-session-meta small { color: var(--muted); font-size: .75rem; line-height: 1.45; }
+.coach-session-state[data-session-state=watching] .section-icon { color: var(--teal); border-color: color-mix(in srgb, var(--teal) 45%, transparent); }
+.coach-session-state[data-session-state=paused] .section-icon { color: var(--accent-secondary); }
+.coach-session-meta { display: grid; gap: 4px; border-top: 1px solid var(--border); padding-top: 8px; }
+.coach-session-meta strong { font-size: .78rem; color: var(--accent); }
+.coach-session-meta p, .coach-session-error { font-size: .83rem; overflow-wrap: anywhere; line-height: 1.5; }
+.coach-session-error { color: var(--danger); }
+.coach-form { display: grid; gap: 11px; }
+.coach-session + .coach-form { margin-top: 12px; }
+.coach-provider {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+  padding: 8px 9px; border: 1px solid var(--border); border-radius: 8px; color: var(--muted);
+  font-size: .77rem; line-height: 1.48; background: var(--button);
+}
+.coach-provider > div { flex: 1; min-width: min(160px, 100%); }
+.coach-provider strong { color: var(--text); font-size: .8rem; overflow-wrap: anywhere; }
+.coach-provider .toggle-row { width: 100%; border-bottom: 0; border-top: 1px solid var(--border); color: var(--text); }
+.coach-source-line, .coach-session-actions { display: flex; align-items: flex-end; flex-wrap: wrap; gap: 7px; }
+.coach-source-line > .field { flex: 1; min-width: min(170px, 100%); }
+.coach-interval { max-width: 245px; }
+.coach-tips, .coach-reminder-list { display: grid; gap: 7px; }
+.coach-empty { display: flex; align-items: center; gap: 8px; color: var(--muted); font-size: .85rem; padding: 9px 0; }
+.coach-tip {
+  display: grid; gap: 7px; min-width: 0; padding: 9px; background: color-mix(in srgb, var(--bg) 28%, transparent);
+  border: 1px solid var(--border); border-radius: 8px;
+}
+.coach-tip header { display: flex; align-items: center; gap: 7px; }
+.coach-tip header strong { font-size: .77rem; }
+.coach-tip header time { color: var(--muted); font-size: .73rem; margin-left: auto; }
+.coach-tip p {
+  color: var(--text); font-size: .86rem; line-height: 1.56; white-space: pre-wrap; overflow-wrap: anywhere;
+}
+.coach-reminder-list { list-style: none; padding: 0; margin: 12px 0 0; }
+.coach-reminder-list li {
+  display: flex; align-items: center; justify-content: space-between; gap: 7px; padding: 7px 8px;
+  border: 1px solid var(--border); border-radius: 8px; background: color-mix(in srgb, var(--bg) 35%, transparent);
+}
+.coach-reminder-list strong, .coach-reminder-list small { display: block; overflow-wrap: anywhere; }
+.coach-reminder-list strong { font-size: .83rem; }
+.coach-reminder-list small { margin-top: 3px; color: var(--muted); font-size: .75rem; }
+@media (max-width: 1040px) {
+  .coach-layout { grid-template-columns: 1fr; }
+}
+@media (max-width: 500px) {
+  .coach-card { padding: 13px; }
+  .coach-card-head { flex-wrap: wrap; }
+}

@@ -1,0 +1,86 @@
+.filespace {
+  min-width: 0;
+}
+
+.filespace-trail {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.filespace-trail span,
+.filespace-table small {
+  color: var(--panel-muted);
+}
+
+.filespace-table .button,
+.filespace-trail .button {
+  min-height: 28px;
+  padding: 3px 6px;
+  text-align: left;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.filespace-trail [aria-current="location"] {
+  color: var(--panel-accent);
+}
+
+.filespace-table {
+  min-width: 560px;
+}
+
+.filespace-table small {
+  overflow-wrap: anywhere;
+}
+
+.filespace-table td:nth-child(2) {
+  width: 100%;
+}
+
+.filespace-table :is(th, td):nth-child(n+3) {
+  white-space: nowrap;
+}
+
+.filespace-results {
+  max-height: 430px;
+}
+
+.filespace-entry-title {
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.filespace input[type="checkbox"] {
+  accent-color: var(--panel-accent);
+}
+
+.filespace-path {
+  overflow-wrap: anywhere;
+}
+
+.filespace-paths {
+  padding-inline-start: 16px;
+  margin: 6px 0;
+}
+
+.filespace-path-link {
+  text-align: left;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.filespace :is(.panels-stack, .panels-form) {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.filespace [data-files-results],
+.filespace-results {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.filespace-results {
+  overflow-x: auto;
+}

@@ -1,0 +1,42 @@
+.voice-settings-library { margin-top: 14px; }
+.voice-library-section { display: grid; gap: 11px; }
+.voice-library-section + .voice-library-section { border-top: 1px solid var(--border); margin-top: 16px; padding-top: 16px; }
+.voice-library-heading {
+  display: flex; align-items: flex-start; justify-content: space-between; flex-wrap: wrap; gap: 7px 12px;
+}
+.voice-library-heading h3 { font-size: .89rem; font-weight: 650; }
+.voice-library-heading p, .voice-piper-state, .voice-library-empty {
+  color: var(--muted); font-size: .77rem; line-height: 1.45;
+}
+.voice-library-heading p { margin-top: 4px; }
+.voice-library-list {
+  list-style: none; padding: 0; margin: 0; display: grid; gap: 6px;
+}
+.voice-library-list > li, .voice-player {
+  border: 1px solid var(--border); border-radius: 8px; padding: 8px 9px;
+  background: color-mix(in srgb, var(--bg) 35%, transparent);
+}
+.voice-library-list > li {
+  display: flex; align-items: center; justify-content: space-between; gap: 6px;
+}
+.voice-library-list li > div { min-width: 0; }
+.voice-library-list strong { display: block; font-size: .83rem; overflow-wrap: anywhere; }
+.voice-library-list small { display: block; color: var(--muted); margin-top: 3px; font-size: .73rem; line-height: 1.42; }
+.voice-library-actions { display: flex; align-items: center; justify-content: flex-end; flex-wrap: wrap; gap: 4px; flex: none; }
+.voice-library-actions .button { min-height: 32px; padding: 4px 7px; font-size: .72rem; }
+.voice-player { display: grid; gap: 6px; font-size: .82rem; }
+.voice-player audio { width: 100%; max-width: 390px; height: 37px; }
+.voice-model-form { display: flex; align-items: flex-end; flex-wrap: wrap; gap: 8px; }
+.voice-model-form label:first-child { flex: 1; min-width: min(175px, 100%); }
+.voice-model-form .button { min-height: 38px; }
+.voice-library-feedback, .voice-test-status {
+  border: 1px solid var(--border); border-radius: 8px; padding: 7px 9px; font-size: .8rem; line-height: 1.42;
+}
+.voice-library-feedback { margin-bottom: 12px; }
+.voice-library-feedback[data-danger=true], .voice-test-status[data-danger=true] {
+  border-color: color-mix(in srgb, var(--danger) 55%, var(--border)); color: var(--danger);
+}
+@media (max-width: 460px) {
+  .voice-library-list > li { flex-wrap: wrap; }
+  .voice-library-actions { justify-content: flex-start; width: 100%; }
+}

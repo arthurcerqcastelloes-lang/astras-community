@@ -1,0 +1,246 @@
+.st {
+  display: grid;
+  gap: 14px;
+  max-width: 1560px;
+  margin: auto;
+  min-width: 0;
+}
+.st header,
+.st-actions,
+.st nav,
+.st-selection,
+.st-progress {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.st h1,
+.st h2,
+.st h3,
+.st p {
+  margin: 0;
+}
+.st h1,
+.st h2 {
+  margin-right: auto;
+  font-size: 21px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.st h1 svg,
+.st h3 {
+  color: var(--accent);
+}
+.st h2 {
+  font-size: 17px;
+}
+.st h3 {
+  font-size: 14px;
+}
+.st .button,
+.st select,
+.st input {
+  font-size: 12px;
+  min-height: 34px;
+  padding: 7px 10px;
+}
+.st header select {
+  width: auto;
+  max-width: 220px;
+}
+.st nav {
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 12px;
+}
+.st-progress {
+  font-size: 13px;
+  color: var(--teal);
+  overflow-wrap: anywhere;
+}
+.st-progress span {
+  flex: 1;
+}
+.st-progress progress {
+  accent-color: var(--teal);
+  height: 6px;
+}
+.st-columns {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(306px, 1fr);
+  gap: 14px;
+}
+.st .card {
+  min-width: 0;
+  padding: 16px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  border-radius: 16px;
+}
+.st-panel,
+.st-timeline,
+.st-view {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.st-view {
+  align-self: start;
+}
+.st-screen {
+  height: clamp(250px, 35vh, 490px);
+  background: radial-gradient(ellipse at center, #193553, #07101c 80%);
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+}
+.st-screen video,
+.st-screen img {
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  object-fit: contain;
+}
+.st-guide {
+  text-align: center;
+  color: #c6d9ec;
+  font-size: 13px;
+  padding: 14px;
+}
+.st-guide [data-mascot] {
+  height: 180px;
+  width: 100%;
+}
+.st-selection {
+  justify-content: space-between;
+  overflow-wrap: anywhere;
+  font-size: 13px;
+}
+.st-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+.st label,
+.st small,
+.st p,
+.st summary {
+  font-size: 12px;
+  color: var(--muted);
+  line-height: 1.55;
+}
+.st label {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+}
+.st input,
+.st textarea,
+.st select {
+  width: 100%;
+  min-width: 0;
+  background: var(--bg);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+.st textarea {
+  padding: 10px;
+  resize: vertical;
+  font-size: 14px;
+}
+.st .st-check {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.st .st-check input {
+  width: 16px;
+  min-height: 16px;
+  accent-color: var(--accent);
+}
+.st-gallery,
+.st-strip {
+  display: flex;
+  overflow: auto;
+  gap: 8px;
+  padding-bottom: 6px;
+}
+.st-gallery button,
+.st-strip button {
+  background: var(--surface-raised);
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  overflow: hidden;
+  min-width: 100px;
+  padding: 6px;
+  font-size: 12px;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.st-gallery button {
+  width: 110px;
+  flex-shrink: 0;
+}
+.st-gallery button[aria-pressed='true'] {
+  border-color: var(--accent);
+}
+.st-gallery img,
+.st-gallery b {
+  display: grid;
+  place-items: center;
+  height: 54px;
+  width: 100%;
+  object-fit: cover;
+  border-radius: 5px;
+  color: var(--accent);
+  margin-bottom: 6px;
+}
+.st-strip button {
+  padding: 12px;
+  border-left: 3px solid var(--accent);
+}
+.st-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  border-top: 1px solid var(--border);
+  padding-top: 8px;
+}
+.st-row strong {
+  font-size: 12px;
+  max-width: 156px;
+  overflow-wrap: anywhere;
+}
+.st-row label {
+  flex: 1;
+  min-width: 76px;
+}
+.st-row label:last-of-type {
+  flex: 2;
+}
+.st details summary {
+  cursor: pointer;
+}
+@media (max-width: 1030px) {
+  .st-columns {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+.st-model,
+.st-model canvas {
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  display: block;
+}
+.st .st-timeline {
+  min-width: 0;
+}
+.st .st-strip:empty,
+.st .st-gallery:empty {
+  display: none;
+}
