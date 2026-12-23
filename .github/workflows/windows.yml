@@ -1,0 +1,43 @@
+name: Windows release
+on:
+  push:
+    tags: ['v*']
+permissions:
+  contents: read
+jobs:
+  package:
+    runs-on: windows-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: npm ci
+      - run: npm test
+      - run: npm run package:win -- --installer-only
+      - uses: actions/upload-artifact@v4
+        with:
+          name: windows-installer
+          path: release/*-Instalador-x64.exe
+          if-no-files-found: error
+  publish:
+    needs: package
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: windows-installer
+      - name: Publish the installer and checksums
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          sha256sum ./*-Instalador-x64.exe > SHA256SUMS.txt
+          gh release create "$GITHUB_REF_NAME" --verify-tag --title "A.S.T.R.A.S. Community $GITHUB_REF_NAME" --notes-file RELEASE.md ./*-Instalador-x64.exe SHA256SUMS.txt
